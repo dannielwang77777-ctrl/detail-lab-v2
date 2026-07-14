@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Lab 001期 - Mona张绮贤 P1-P4 增长拆解</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #667085;
+      --line: #e8e1d8;
+      --paper: #fff;
+      --soft: #f7f2eb;
+      --brown: #7b4f36;
+      --brown-dark: #4d301f;
+      --blue: #587a9b;
+      --green: #516653;
+      --gold: #b98124;
+      --shadow: 0 14px 34px rgba(42, 35, 28, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.56;
+      letter-spacing: 0;
+    }
+
+    .print-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--brown);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(123, 79, 54, .28);
+      cursor: pointer;
+    }
+
+    nav {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      color: #2f343b;
+      text-decoration: none;
+      font-size: 12px;
+      box-shadow: 0 8px 22px rgba(20,20,22,.08);
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 68px clamp(18px, 6vw, 78px);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      align-content: center;
+    }
+
+    section:nth-child(even) { background: #fbf8f4; }
+
+    .cover {
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(20, 20, 22, .92), rgba(20, 20, 22, .34)),
+        url("../webarchive/mona-zhangqixian/ql-batch/img-005.heic.png") center 30%/cover;
+    }
+
+    .cover-product {
+      display: none;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: #f0c06d;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.14; letter-spacing: 0; }
+    h1 { max-width: 980px; font-size: clamp(42px, 7vw, 78px); }
+    h2 { font-size: clamp(30px, 4vw, 48px); }
+    h3 { font-size: 21px; }
+    p { margin: 0; }
+
+    .lead {
+      max-width: 880px;
+      margin-top: 20px;
+      color: rgba(255,255,255,.88);
+      font-size: clamp(18px, 2vw, 23px);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      min-height: 32px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .section-head {
+      max-width: 980px;
+      margin-bottom: 28px;
+    }
+
+    .section-head p:not(.kicker) {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--brown-dark);
+      font-size: 18px;
+    }
+
+    .card p { color: #424b57; }
+
+    .metric strong {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .quote {
+      padding: 24px;
+      border-left: 6px solid var(--brown);
+      border-radius: 0 8px 8px 0;
+      background: #fff6ef;
+      color: var(--brown-dark);
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .wide-figure {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 18px;
+      align-items: stretch;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-left: 7px solid var(--green);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .wide-figure img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+    }
+
+    .wide-figure h3 { color: var(--green); }
+    .wide-figure p { margin-top: 8px; color: #424b57; }
+
+    figure {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    figcaption {
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .module {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .module .num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .module h3 { color: var(--blue); }
+    .module p { margin-top: 8px; color: #424b57; font-size: 14px; }
+
+    .action {
+      display: grid;
+      grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr);
+      gap: 18px;
+      align-items: stretch;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-left: 7px solid var(--green);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .action img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+    }
+
+    .action h3 { color: var(--green); }
+    .action p { margin-top: 8px; color: #424b57; }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbf8f4;
+      color: #424b57;
+      font-size: 14px;
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--brown-dark);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 860px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f1ebe2;
+      color: #3d332b;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    @media (max-width: 1050px) {
+      nav { display: none; }
+      .grid-4, .grid-3, .grid-2, .gallery, .module-grid, .action, .mini-grid, .wide-figure { grid-template-columns: 1fr; }
+      .action img { min-height: auto; }
+    }
+
+    @media (max-width: 640px) {
+      section, header { padding: 40px 16px; }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      .print-btn, nav { display: none; }
+
+      body {
+        background: #fff;
+        color: #202124;
+        font-size: 11px;
+        line-height: 1.42;
+      }
+
+      section {
+        min-height: auto;
+        display: block;
+        padding: 0 0 5mm;
+        margin: 0 0 4mm;
+        border-bottom: 0;
+        background: #fff !important;
+        break-inside: auto;
+      }
+
+      .cover {
+        min-height: 63mm;
+        display: grid;
+        grid-template-columns: 78mm minmax(0, 1fr);
+        gap: 10mm;
+        align-items: center;
+        padding: 7mm;
+        margin-bottom: 5mm;
+        color: #202124;
+        background: #fbf8f4 !important;
+        border: 1px solid var(--line);
+        border-left: 7px solid var(--brown);
+        border-radius: 8px;
+        break-after: avoid;
+      }
+
+      .cover-product {
+        display: block;
+        width: 100%;
+        height: 48mm;
+        object-fit: cover;
+        object-position: center 28%;
+        border-radius: 6px;
+      }
+
+      .section-head {
+        margin-bottom: 10px;
+      }
+
+      .section-head p:not(.kicker) {
+        margin-top: 6px;
+        font-size: 11px;
+      }
+
+      h1 { font-size: 30px; max-width: 220mm; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 14px; }
+      .lead { font-size: 14px; max-width: 190mm; }
+      .cover .lead { color: #424b57; font-size: 11px; max-width: 170mm; margin-top: 6px; }
+      .kicker { font-size: 10px; margin-bottom: 6px; }
+
+      .tags {
+        margin-top: 8px;
+        gap: 6px;
+      }
+
+      .tag {
+        min-height: 0;
+        padding: 4px 8px;
+        border-color: #e8e1d8;
+        background: #fff;
+        color: #202124;
+        font-size: 10px;
+      }
+
+      .grid,
+      .gallery,
+      .module-grid {
+        gap: 8px;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .module-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card,
+      .module,
+      .mini {
+        padding: 9px;
+        box-shadow: none;
+      }
+
+      .card strong,
+      .module h3 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .metric span {
+        font-size: 13px;
+      }
+
+      .quote {
+        padding: 10px 12px;
+        font-size: 13px;
+        box-shadow: none;
+      }
+
+      figure {
+        box-shadow: none;
+      }
+
+      figure img {
+        aspect-ratio: 4 / 3;
+        max-height: 62mm;
+      }
+
+      figcaption {
+        padding: 6px 8px;
+        font-size: 9px;
+      }
+
+      .wide-figure,
+      .action {
+        grid-template-columns: 86mm minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .wide-figure img,
+      .action img {
+        min-height: 0;
+        height: 64mm;
+        object-fit: cover;
+      }
+
+      #p4 {
+        break-before: page;
+      }
+
+      #p4 .section-head {
+        margin-bottom: 7px;
+      }
+
+      #p4 .grid {
+        gap: 6px;
+      }
+
+      #p4 .action {
+        grid-template-columns: 72mm minmax(0, 1fr);
+        gap: 7px;
+        padding: 7px;
+      }
+
+      #p4 .action img {
+        height: 43mm;
+      }
+
+      #p4 .action h3 {
+        font-size: 11px;
+      }
+
+      #p4 .action p {
+        margin-top: 3px;
+        font-size: 9px;
+        line-height: 1.34;
+      }
+
+      #p4 .mini-grid {
+        gap: 5px;
+        margin-top: 5px;
+      }
+
+      #p4 .mini {
+        padding: 6px;
+        font-size: 9px;
+        line-height: 1.3;
+      }
+
+      .mini-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      table {
+        min-width: 0;
+      }
+
+      th,
+      td {
+        padding: 7px 8px;
+        font-size: 10px;
+      }
+
+      #p2,
+      #p3 {
+        break-before: auto;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="detail-lab-web.css">
+</head>
+<body>
+  <button class="print-btn" type="button" onclick="window.print()">导出 PDF</button>
+  <nav>
+    <a href="#p1">P1 品牌</a>
+    <a href="#p2">P2 整体</a>
+    <a href="#p3">P3 六模块</a>
+    <a href="#p4">P4 三个点</a>
+  </nav>
+
+  <section class="cover" id="p1">
+    <img class="cover-product" src="../webarchive/mona-zhangqixian/ql-batch/img-005.heic.png" alt="Mona张绮贤法式蝴蝶褶皱套装主视觉">
+    <div>
+      <p class="kicker">Detail Lab 001期 / 本周详情页增长拆解</p>
+      <h1>Mona张绮贤法式蝴蝶褶皱套装</h1>
+      <p class="lead">本期只做 P1-P4，重点明确：哪些视觉和信息结构可以马上复制到我们自己的详情页里。</p>
+      <div class="tags">
+        <span class="tag">平台：淘宝</span>
+        <span class="tag">类目：女装套装</span>
+        <span class="tag">到手价：280 元</span>
+        <span class="tag">已售 3000+</span>
+        <span class="tag">超 1 千回头客</span>
+        <span class="tag">超 2 千人加购</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="kicker">P1 / 品牌信息 / 30秒</p>
+      <h2>先判断它卖给谁</h2>
+      <p>这是一个典型的“套装类增长案例”：用户不是只买一件衣服，而是在买一整套轻法式度假造型。</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card metric"><strong>品牌</strong><span>Mona张绮贤</span></div>
+      <div class="card metric"><strong>商品</strong><span>法式蝴蝶褶皱套装</span></div>
+      <div class="card metric"><strong>价格</strong><span>店铺优惠后 280 元</span></div>
+      <div class="card metric"><strong>数据</strong><span>已售3000+ / 加购2000+</span></div>
+      <div class="card metric"><strong>核心卖点</strong><span>两穿小衫 + 花苞短裤</span></div>
+      <div class="card metric"><strong>视觉定位</strong><span>法式 / 度假 / 蝴蝶褶皱</span></div>
+      <div class="card metric"><strong>SKU难点</strong><span>上衣/短裤/米色/黑色/批次</span></div>
+      <div class="card metric"><strong>一句话定位</strong><span>可单买也可成套的轻法式套装</span></div>
+    </div>
+
+    <div style="height:22px"></div>
+    <div class="quote">本期核心问题：这条详情页如何把“好看的套装”转化成“我知道怎么搭、怎么买、为什么要一起买”。</div>
+  </section>
+
+  <section id="p2">
+    <div class="section-head">
+      <p class="kicker">P2 / 页面整体截图 / 1分钟</p>
+      <h2>整体页面不是单品展示，而是搭配系统</h2>
+      <p>它的重点不是把单件衣服拍漂亮，而是持续告诉用户：新品可以怎么搭，米色黑色怎么选，上衣短裤怎么组合。</p>
+    </div>
+
+    <div class="gallery">
+      <figure>
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-005.heic.png" alt="首屏造型">
+        <figcaption><strong>完整造型首屏：</strong>先卖轻法式度假状态。</figcaption>
+      </figure>
+      <figure>
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-009.heic.png" alt="搭配矩阵">
+        <figcaption><strong>搭配矩阵：</strong>用多套 look 展示新品和其他单品的组合。</figcaption>
+      </figure>
+      <figure>
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-023.heic.png" alt="搭配推荐">
+        <figcaption><strong>搭配推荐：</strong>新品搭往期产品，形成连带购买入口。</figcaption>
+      </figure>
+      <figure>
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-019.heic.png" alt="SKU平铺">
+        <figcaption><strong>平铺 SKU：</strong>上衣/短裤/米色/黑色一次讲清。</figcaption>
+      </figure>
+    </div>
+
+    <div style="height:22px"></div>
+    <div class="quote">最值得注意：搭配推荐不是装饰模块，而是转化模块。它把新品和往期产品放在同一套穿搭里，再用平铺商品图承接点击，天然提升连带率。</div>
+
+    <div style="height:22px"></div>
+    <div class="wide-figure">
+      <img src="../report-assets/detail-lab-001/match-link-card.png" alt="搭配商品链接卡">
+      <div>
+        <h3>关键结构：场景图 + 搭配商品卡</h3>
+        <p><strong>上半部分：</strong>用真实穿搭场景让用户先产生“这一套很好看”的感受。</p>
+        <p><strong>下半部分：</strong>红框里的平铺商品图就是搭配链接入口，用户看到这套 look 后，可以直接点击关联单品。</p>
+        <p><strong>增长价值：</strong>它把详情页从“单品展示”变成“搭配购买路径”，能更自然地带动往期产品连带转化。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="p3">
+    <div class="section-head">
+      <p class="kicker">P3 / 六大模块拆解 / 3分钟</p>
+      <h2>它为什么能卖</h2>
+      <p>六个模块都围绕同一件事：降低用户理解成本，并把“想要这套造型”转成“购买多个单品”。</p>
+    </div>
+
+    <div class="module-grid">
+      <div class="module"><span class="num">1</span><h3>首屏 Hero</h3><p>用米色完整造型先建立度假感。可复制：首屏不要只拍单件，套装商品先展示整套状态。</p></div>
+      <div class="module"><span class="num">2</span><h3>信息排序</h3><p>更优顺序应是：完整造型 -> SKU总览 -> 搭配推荐 -> 细节证据 -> 尺码/预售。先解决怎么买，再持续种草。</p></div>
+      <div class="module"><span class="num">3</span><h3>卖点表达</h3><p>法式、蝴蝶、褶皱、荷叶边都通过局部图可视化。可复制：设计点必须对应一张细节图和一句用户利益。</p></div>
+      <div class="module"><span class="num">4</span><h3>模特表达</h3><p>米色偏温柔度假，黑色偏成熟显瘦。可复制：双配色商品不要只换色，要拍成两种人设。</p></div>
+      <div class="module"><span class="num">5</span><h3>页面节奏</h3><p>场景图、矩阵图、平铺图、细节图交替出现，避免连续大图疲劳。可复制：图片类型要有节奏变化。</p></div>
+      <div class="module"><span class="num">6</span><h3>转化设计</h3><p>搭配推荐 + 平铺商品图是最强转化点。可复制：新品详情页要主动推荐能一起买的老品。</p></div>
+    </div>
+  </section>
+
+  <section id="p4">
+    <div class="section-head">
+      <p class="kicker">P4 / 最值得学习的3个点 / 2分钟</p>
+      <h2>马上可以复制的视觉和信息结构</h2>
+      <p>这页是本期最重要的输出：每个点都必须能变成我们自己的详情页动作。</p>
+    </div>
+
+    <div class="grid">
+      <div class="action">
+        <img src="../report-assets/detail-lab-001/match-link-card.png" alt="搭配商品链接卡">
+        <div>
+          <h3>① 新品 + 往期产品搭配链接，提高连带率</h3>
+          <p><strong>为什么值得学：</strong>这不是单纯放几张穿搭图，而是把新品放进已有产品体系里。用户先看到完整 look，再在下方看到可点击的搭配商品卡，购买路径非常短。</p>
+          <p><strong>图片怎么做：</strong>上方放真实穿搭场景图，下方紧跟平铺商品卡。商品卡要清楚展示关联单品，例如内搭上衣、短裤、帽子、包等。</p>
+          <p><strong>文案怎么写：</strong>不要只写“搭配推荐”，要写“图中同款搭配 / 搭配往期 XX 单品 / 点击查看同款 / 成套更完整”。</p>
+          <p><strong>怎么转化：</strong>用户从“喜欢这张图”直接进入“点击搭配单品”，详情页从单品购买页变成搭配销售入口，能提升连带率。</p>
+          <div class="mini-grid">
+            <div class="mini"><strong>复制动作</strong>所有新品详情页增加“新品搭往期”模块。</div>
+            <div class="mini"><strong>位置建议</strong>放在主卖点之后、购买决策之前。</div>
+            <div class="mini"><strong>关键要求</strong>搭配图下方必须有可点击商品卡/平铺链接入口。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action">
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-019.heic.png" alt="SKU总览">
+        <div>
+          <h3>② SKU 总览图，先讲清楚“买什么”</h3>
+          <p><strong>为什么值得学：</strong>套装类商品最容易让用户误解：是买上衣？买裤子？买一整套？这张平铺图用视觉方式把上衣、短裤、米色、黑色一次讲清楚。</p>
+          <p><strong>图片怎么做：</strong>用干净白底或浅底，把所有可买 SKU 同屏排列，形成视觉菜单。</p>
+          <p><strong>文案怎么写：</strong>明确标注“上衣单买 / 短裤单买 / 米色 / 黑色 / 成套推荐”。</p>
+          <p><strong>怎么转化：</strong>减少用户选错和犹豫，提高加购效率，也为成套购买做铺垫。</p>
+          <div class="mini-grid">
+            <div class="mini"><strong>复制动作</strong>套装商品第二屏固定放 SKU 总览。</div>
+            <div class="mini"><strong>位置建议</strong>紧跟首屏完整造型之后。</div>
+            <div class="mini"><strong>关键要求</strong>不要只放系统 SKU，必须做成视觉说明图。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action">
+        <img src="../webarchive/mona-zhangqixian/ql-batch/img-020.heic.png" alt="细节图">
+        <div>
+          <h3>③ 细节图把“设计感”转成购买理由</h3>
+          <p><strong>为什么值得学：</strong>蝴蝶褶皱、荷叶边、纽扣、面料这些设计点，如果只写在标题里，用户感知很弱。局部图能让用户看到“为什么它比普通套装更有造型感”。</p>
+          <p><strong>图片怎么做：</strong>局部近景必须覆盖领口、胸前褶皱、下摆、纽扣、裤腰等关键部位。</p>
+          <p><strong>文案怎么写：</strong>不要写“精致细节”，要写“立体褶皱增加层次 / 荷叶边修饰手臂 / 花苞裤型遮胯”。</p>
+          <p><strong>怎么转化：</strong>把审美价值转成实用利益，降低用户比价心理。</p>
+          <div class="mini-grid">
+            <div class="mini"><strong>复制动作</strong>设计款至少 4 张细节图。</div>
+            <div class="mini"><strong>位置建议</strong>放在 SKU 说明和搭配场景之后。</div>
+            <div class="mini"><strong>关键要求</strong>每张细节图必须配一个用户利益。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

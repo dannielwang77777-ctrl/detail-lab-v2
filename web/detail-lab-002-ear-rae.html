@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Lab 002期 - EAR RAE 肉丝带荡领无袖收腰连衣裙 P1-P4 增长拆解</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #667085;
+      --line: #e8e1d8;
+      --paper: #fff;
+      --soft: #f7f2eb;
+      --brown: #7b4f36;
+      --brown-dark: #4d301f;
+      --blue: #587a9b;
+      --green: #516653;
+      --gold: #b98124;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.56;
+      letter-spacing: 0;
+    }
+    .print-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--brown);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(123, 79, 54, .28);
+      cursor: pointer;
+    }
+    nav {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      color: #2f343b;
+      text-decoration: none;
+      font-size: 12px;
+      box-shadow: 0 8px 22px rgba(20,20,22,.08);
+    }
+    section {
+      min-height: 100vh;
+      padding: 68px clamp(18px, 6vw, 78px);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      align-content: center;
+    }
+    section:nth-child(even) { background: #fbf8f4; }
+    .cover {
+      display: grid;
+      grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
+      gap: 36px;
+      align-items: center;
+      background: #fbf8f4;
+      border-left: 10px solid var(--brown);
+    }
+    .cover-product {
+      display: block;
+      width: 100%;
+      height: min(62vh, 560px);
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 34px rgba(42, 35, 28, .12);
+    }
+    .kicker { margin: 0 0 12px; color: #c38b32; font-weight: 900; font-size: 13px; }
+    h1, h2, h3 { margin: 0; line-height: 1.14; letter-spacing: 0; }
+    h1 { max-width: 980px; font-size: clamp(36px, 5vw, 64px); }
+    h2 { font-size: clamp(30px, 4vw, 48px); }
+    h3 { font-size: 21px; }
+    p { margin: 0; }
+    .lead { max-width: 880px; margin-top: 18px; color: #424b57; font-size: clamp(17px, 1.8vw, 22px); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .tag { min-height: 32px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #202124; font-size: 13px; }
+    .section-head { max-width: 1000px; margin-bottom: 28px; }
+    .section-head p:not(.kicker) { margin-top: 12px; color: var(--muted); font-size: 16px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card, .module, .mini, .action, .wide-figure, figure {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(42, 35, 28, .09);
+    }
+    .card { padding: 20px; }
+    .card strong { display: block; margin-bottom: 8px; color: var(--brown-dark); font-size: 18px; }
+    .card p { color: #424b57; }
+    .metric strong { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .metric span { display: block; font-size: 19px; font-weight: 900; }
+    .quote { padding: 22px; border-left: 6px solid var(--brown); border-radius: 0 8px 8px 0; background: #fff6ef; color: var(--brown-dark); font-size: 21px; font-weight: 900; box-shadow: 0 14px 34px rgba(42, 35, 28, .09); }
+    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    figure { margin: 0; overflow: hidden; }
+    figure img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+    figcaption { padding: 12px; color: var(--muted); font-size: 13px; }
+    .wide-figure { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; align-items: stretch; padding: 18px; border-left: 7px solid var(--green); }
+    .wide-figure img { display: block; width: 100%; height: 100%; min-height: 360px; object-fit: cover; object-position: center top; border-radius: 6px; }
+    .wide-figure h3 { color: var(--green); }
+    .wide-figure p { margin-top: 8px; color: #424b57; }
+    .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .module { padding: 18px; }
+    .module .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; }
+    .module h3 { color: var(--blue); }
+    .module p { margin-top: 8px; color: #424b57; font-size: 14px; }
+    .action { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: 18px; align-items: stretch; padding: 18px; border-left: 7px solid var(--green); }
+    .action img { display: block; width: 100%; height: 100%; min-height: 330px; object-fit: cover; object-position: center top; border-radius: 6px; }
+    .action h3 { color: var(--green); }
+    .action p { margin-top: 8px; color: #424b57; }
+    .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .mini { padding: 12px; background: #fbf8f4; color: #424b57; font-size: 14px; }
+    .mini strong { display: block; margin-bottom: 4px; color: var(--brown-dark); }
+    @media (max-width: 1050px) {
+      nav { display: none; }
+      .cover, .grid-4, .grid-3, .grid-2, .gallery, .module-grid, .action, .mini-grid, .wide-figure { grid-template-columns: 1fr; }
+      .action img, .wide-figure img { min-height: auto; }
+    }
+    @media (max-width: 640px) { section { padding: 40px 16px; } }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      .print-btn, nav { display: none; }
+      body { background: #fff; color: #202124; font-size: 11px; line-height: 1.42; }
+      section { min-height: auto; display: block; padding: 0 0 5mm; margin: 0 0 4mm; border-bottom: 0; background: #fff !important; break-inside: auto; }
+      .cover { display: grid; grid-template-columns: 78mm minmax(0, 1fr); gap: 10mm; align-items: center; padding: 7mm; margin-bottom: 5mm; background: #fbf8f4 !important; border: 1px solid var(--line); border-left: 7px solid var(--brown); border-radius: 8px; break-after: avoid; }
+      .cover-product { height: 48mm; box-shadow: none; }
+      .section-head { margin-bottom: 10px; }
+      .section-head p:not(.kicker) { margin-top: 6px; font-size: 11px; }
+      h1 { font-size: 26px; max-width: 220mm; }
+      h2 { font-size: 24px; }
+      h3 { font-size: 14px; }
+      .lead, .cover .lead { font-size: 11px; max-width: 170mm; margin-top: 6px; }
+      .kicker { font-size: 10px; margin-bottom: 6px; }
+      .tags { margin-top: 8px; gap: 6px; }
+      .tag { min-height: 0; padding: 4px 8px; font-size: 10px; }
+      .grid, .gallery, .module-grid { gap: 8px; }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .grid-3, .module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .card, .module, .mini { padding: 9px; box-shadow: none; }
+      .card strong, .module h3 { font-size: 12px; margin-bottom: 4px; }
+      .metric span { font-size: 13px; }
+      .quote { padding: 10px 12px; font-size: 13px; box-shadow: none; }
+      figure { box-shadow: none; }
+      figure img { aspect-ratio: 4 / 3; max-height: 62mm; }
+      figcaption { padding: 6px 8px; font-size: 9px; }
+      .wide-figure, .action { grid-template-columns: 86mm minmax(0, 1fr); gap: 10px; padding: 10px; box-shadow: none; break-inside: avoid; }
+      .wide-figure img, .action img { min-height: 0; height: 64mm; object-fit: cover; }
+      .mini-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+      #p3,
+      #p4 {
+        break-before: always;
+        page-break-before: always;
+      }
+      #p4 .section-head { margin-bottom: 7px; }
+      #p4 .grid { gap: 6px; }
+      #p4 .action { grid-template-columns: 72mm minmax(0, 1fr); gap: 7px; padding: 7px; }
+      #p4 .action img { height: 43mm; }
+      #p4 .action h3 { font-size: 11px; }
+      #p4 .action p { margin-top: 3px; font-size: 9px; line-height: 1.34; }
+      #p4 .mini-grid { gap: 5px; margin-top: 5px; }
+      #p4 .mini { padding: 6px; font-size: 9px; line-height: 1.3; }
+    }
+  </style>
+  <link rel="stylesheet" href="detail-lab-web.css">
+</head>
+<body>
+  <button class="print-btn" type="button" onclick="window.print()">导出 PDF</button>
+  <nav><a href="#p1">P1 品牌</a><a href="#p2">P2 整体</a><a href="#p3">P3 六模块</a><a href="#p4">P4 三个点</a></nav>
+
+  <section class="cover" id="p1">
+    <img class="cover-product" src="../webarchive/ear-rae-0712/assets/converted/img-039.png" alt="EAR RAE 肉丝带荡领无袖收腰连衣裙主视觉">
+    <div>
+      <p class="kicker">Detail Lab 002期 / 本周详情页增长拆解</p>
+      <h1>EAR RAE 肉丝带荡领无袖收腰连衣裙</h1>
+      <p class="lead">本期看一个“高知淡人”连衣裙案例：它不是只卖一条裙子，而是用场景、光线、姿态和价格卡，把真丝垂坠感转成可购买的夏日气质。</p>
+      <div class="tags"><span class="tag">平台：淘宝</span><span class="tag">类目：女装连衣裙</span><span class="tag">到手价：368 元</span><span class="tag">日常价：419 元</span><span class="tag">已售 1000+</span><span class="tag">超 2 千人加购</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="kicker">P1 / 品牌信息 / 30秒</p>
+      <h2>先判断它卖给谁</h2>
+      <p>这是一个典型的“氛围型连衣裙增长案例”：用户购买的不是单一功能，而是柔光、松弛、显比例、适合拍照和日常约会的整体状态。</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card metric"><strong>品牌</strong><span>EAR RAE</span></div>
+      <div class="card metric"><strong>商品</strong><span>荡领无袖收腰连衣裙</span></div>
+      <div class="card metric"><strong>价格</strong><span>店铺优惠后 368 元</span></div>
+      <div class="card metric"><strong>数据</strong><span>已售1000+ / 加购2000+</span></div>
+      <div class="card metric"><strong>核心卖点</strong><span>天丝真丝 / 垂坠 / 收腰</span></div>
+      <div class="card metric"><strong>视觉定位</strong><span>高知淡人 / 松弛度假 / 轻熟</span></div>
+      <div class="card metric"><strong>SKU 难点</strong><span>藕粉 / 梨白 / 第一二批</span></div>
+      <div class="card metric"><strong>一句话定位</strong><span>会显贵、显轻盈的夏日氛围裙</span></div>
+    </div>
+    <div class="quote" style="margin-top:24px;">本期核心问题：这条详情页如何把“真丝垂坠感”和“高知松弛感”从抽象风格，转化成用户愿意下单的购买理由。</div>
+  </section>
+
+  <section id="p2">
+    <div class="section-head">
+      <p class="kicker">P2 / 页面整体截图 / 1分钟</p>
+      <h2>整体页面不是单品展示，而是生活方式种草</h2>
+      <p>它的重点不是反复说明材质参数，而是让用户先感受到：穿上它会进入一种柔光、安静、被照顾过的夏日状态。</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="../webarchive/ear-rae-0712/assets/converted/img-039.png" alt="首屏价格卡"><figcaption>首屏价格卡：情绪图中直接嵌入价格和购买入口。</figcaption></figure>
+      <figure><img src="../webarchive/ear-rae-0712/assets/converted/img-049.png" alt="新品矩阵"><figcaption>新品矩阵：同系列商品共同建立品牌调性。</figcaption></figure>
+      <figure><img src="../webarchive/ear-rae-0712/assets/converted/img-050.png" alt="服装展示"><figcaption>服装展示：大图+极简英文，强化杂志感。</figcaption></figure>
+      <figure><img src="../webarchive/ear-rae-0712/assets/converted/img-095.png" alt="荡领细节"><figcaption>细节表达：用光影和侧身证明荡领、收腰和垂坠。</figcaption></figure>
+    </div>
+    <div class="wide-figure" style="margin-top:18px;">
+      <img src="../webarchive/ear-rae-0712/assets/converted/img-049.png" alt="新品矩阵结构">
+      <div>
+        <h3>关键结构：新品矩阵先造品牌世界，再回到单品购买</h3>
+        <p><strong>上半部分：</strong>用 NEW PRODUCTS、开售时间和 6 宫格图片，把本期上新做成一个小系列。</p>
+        <p><strong>下半部分：</strong>用户看到的不只是这一条裙子，而是品牌的审美系统：室内、街头、度假、镜前自拍都能成立。</p>
+        <p><strong>增长价值：</strong>当用户相信“这个品牌的整体风格适合我”，单品购买会从理性比较变成风格认同，后续连带购买空间也更大。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="p3" style="page-break-before: always; break-before: page;">
+    <div class="section-head">
+      <p class="kicker">P3 / 六大模块拆解 / 3分钟</p>
+      <h2>它为什么能卖</h2>
+      <p>六个模块都围绕同一件事：降低用户对“薄、垂、浅色连衣裙”的顾虑，同时放大它的气质想象。</p>
+    </div>
+    <div class="module-grid">
+      <div class="module"><div class="num">1</div><h3>首屏 Hero</h3><p>模特、酒店软装、暖光、价格卡在同屏出现。可复制：首屏不要只放美图，要同时给“价格锚点+购买入口”。</p></div>
+      <div class="module"><div class="num">2</div><h3>信息排序</h3><p>先建立氛围与价格，再给系列矩阵、穿着场景、细节和尺码。可复制：先让用户想买，再解决用户敢不敢买。</p></div>
+      <div class="module"><div class="num">3</div><h3>卖点表达</h3><p>天丝真丝、荡领、收腰不靠堆参数，而靠光线下的褶皱、垂坠和身体曲线表达。可复制：卖点必须有对应证据图。</p></div>
+      <div class="module"><div class="num">4</div><h3>模特表达</h3><p>模特气质偏轻熟安静，动作多为拿手机、坐姿、侧身、行走。可复制：动作要服务用户代入，不只是摆 pose。</p></div>
+      <div class="module"><div class="num">5</div><h3>页面节奏</h3><p>大图、矩阵、杂志页、局部特写交替出现，避免连续大图疲劳。可复制：图片类型要有节奏变化。</p></div>
+      <div class="module"><div class="num">6</div><h3>转化设计</h3><p>价格优惠、开售时间、批次、尺码、色系和材质信息都比较明确。可复制：氛围型商品也要给清晰决策信息。</p></div>
+    </div>
+  </section>
+
+  <section id="p4" style="page-break-before: always; break-before: page;">
+    <div class="section-head">
+      <p class="kicker">P4 / 最值得学习的3个点 / 2分钟</p>
+      <h2>马上可以复制的视觉和信息结构</h2>
+      <p>这页是本期最重要的输出：每个点都必须能变成我们自己的详情页动作。</p>
+    </div>
+    <div class="grid">
+      <div class="action">
+        <img src="../webarchive/ear-rae-0712/assets/converted/img-039.png" alt="首屏价格卡">
+        <div><h3>① 首屏情绪图 + 价格信息卡，缩短购买路径</h3>
+          <p><strong>为什么值得学：</strong>用户第一眼看到的不只是“裙子好看”，还同时知道开售时间、日常价、优惠幅度、预计到手价和购买入口，减少继续找信息的成本。</p>
+          <p><strong>图片怎么做：</strong>主图保留情绪和场景，不要把商品抠成白底；价格卡放在画面留白区，颜色轻，不破坏高级感。</p>
+          <p><strong>文案怎么写：</strong>层级建议是“开售时间 -> 日常价 -> 限时优惠 -> 到手价 -> 购买提示”。</p>
+          <p><strong>怎么转化：</strong>把“喜欢这张图”直接接到“知道多少钱、知道什么时候买”，首屏完成从种草到下单准备的过渡。</p>
+          <div class="mini-grid"><div class="mini"><strong>复制动作</strong>重点款首屏增加价格信息卡。</div><div class="mini"><strong>位置建议</strong>放在主视觉右侧或下方留白处。</div><div class="mini"><strong>关键要求</strong>不遮挡商品轮廓和模特脸部。</div></div>
+        </div>
+      </div>
+      <div class="action">
+        <img src="../webarchive/ear-rae-0712/assets/converted/img-049.png" alt="新品矩阵">
+        <div><h3>② 用系列矩阵建立品牌审美，先让用户相信“我适合这个风格”</h3>
+          <p><strong>为什么值得学：</strong>矩阵不是简单拼图，而是在告诉用户：这个品牌有一套完整的夏日高知淡人体系，单品之间可以互相搭配。</p>
+          <p><strong>图片怎么做：</strong>选择 6 张统一色温、统一模特气质、不同场景的图片；室内、街头、度假、镜前自拍可以混排，但色调要一致。</p>
+          <p><strong>文案怎么写：</strong>不要只写“NEW PRODUCTS”，可增加“本期上新 / 同风格推荐 / 一套夏日淡人衣橱”。</p>
+          <p><strong>怎么转化：</strong>用户从买单件变成认同整组风格，后续推荐同系列上衣、半裙、外搭时更自然。</p>
+          <div class="mini-grid"><div class="mini"><strong>复制动作</strong>每期上新做 6 宫格风格矩阵。</div><div class="mini"><strong>位置建议</strong>放在首屏之后、单品细节之前。</div><div class="mini"><strong>关键要求</strong>不要混入调性不一致的图片。</div></div>
+        </div>
+      </div>
+      <div class="action">
+        <img src="../webarchive/ear-rae-0712/assets/converted/img-095.png" alt="荡领和收腰细节">
+        <div><h3>③ 细节图要把“设计点”转成用户利益</h3>
+          <p><strong>为什么值得学：</strong>荡领、无袖、收腰、裙摆褶皱如果只写在标题里，用户感知很弱；局部图能让用户看到它为什么显轻盈、显比例、显贵。</p>
+          <p><strong>图片怎么做：</strong>用侧身或半身局部，重点拍肩颈线、腰线、面料垂坠和光泽；不要只拍静态布料。</p>
+          <p><strong>文案怎么写：</strong>把“荡领设计”改成“修饰肩颈、更显松弛”；把“收腰”改成“提高腰线，裙摆更有比例”。</p>
+          <p><strong>怎么转化：</strong>把审美价值翻译成身材和场景价值，降低用户对浅色、薄料、无袖的顾虑。</p>
+          <div class="mini-grid"><div class="mini"><strong>复制动作</strong>每个设计点至少配 1 张证据图。</div><div class="mini"><strong>位置建议</strong>放在场景图之后、尺码前。</div><div class="mini"><strong>关键要求</strong>每张细节图必须对应一个用户利益。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
